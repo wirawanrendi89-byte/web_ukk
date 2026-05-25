@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+      <nav class="navbar navbar-expand-lg sticky-top" style="background-color: rgb(255, 153, 0);">
+        <div class="container">
+            <a class="navbar-brand text-white" href="#beranda">
+            Joglo wisata
+            </a>
+
+       <!-- Button Hamburger -->
+            <button class="nav-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+       <!-- Bagian Menu -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link text-white" href="#beranda">Berannda</a>
+                    <a class="nav-link text-white" href="#tentangkami">Tentang Kami</a>
+                    <a class="nav-link text-white" href="#daftarmenu">Daftar Menu</a>
+                    <a class="nav-link text-white" href="#kontak">Kontak</a>
+                </div>
+            </div>
+        </div>
+    </nav>>
+
+    <section>
+<div class="container">
+        <div class="row justify-content-center align-items-center">
+
+            <!-- FORM -->
+            <div class="col-md-5">
+                <div class="register p-4 shadow">
+                    <h3 class="text-center mb-4">Register</h3>
+
+                    <form id="formRegister" onsubmit="return register()">
+                        <div class="mb-3">
+                            <label>Username</label>
+                            <input type="text" id="username" class="form-control">
+                        </div>
+
+                         <div class="mb-3">
+                            <label>Email</label>
+                            <input type="text" id="email" class="form-control">
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Password</label>
+                            <input type="password" id="password" class="form-control">
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <button type="submit" class="btn btn-primary">Register</button>
+                        </div>
+
+                        </form> 
+                        <p class="text-center mt-3">
+                            Sudah punya akun? <a href="login.html">Login DI Sini</a>
+                        </p>
+                    </section>
+
+<footer class="text-py-4">
+    <div class="container text-center">
+        <p class="mb-1">&copy;2025 Kedai Nyonya Rumah</p>
+    </div>
+</footer>
+
+<script src="js/register.js"></script>
+
+<script>
+function register(){
+
+let Username = document.getElementById("username").value.trim()
+let Email = document.getElementById("email").value.trim()
+let Password = document.getElementById("password").value.trim()
+  
+    
+
+// validasi kosong
+if(!Username || !Email || !password){
+    alert("Semua data harus diisi")
+    return false
+}
+
+// ambil akun
+let akun = JSON.parse(localStorage.getItem("akun")) || []
+
+// cek duplikat ponsel
+let cek = akun.find(user => user.Username === Username && user.Password === Password)
+
+if(cek){
+    alert("Akun sudah terdaftar")
+    return false
+}
+
+// simpan user
+let user = {
+    Username,
+    Email,
+    Password
+}
+
+akun.push(user)
+localStorage.setItem("akun", JSON.stringify(akun))
+
+alert("Registrasi berhasil")
+
+//pindah ke halaman login setelah registrasi
+window.location.href = "login.html"
+
+return false
+}
+</script>
+</body>
+</html>
+
